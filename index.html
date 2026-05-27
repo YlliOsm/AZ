@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Grid Tanks</title>
+  </head>
+  <body>
+    <div id="app">
+      <main class="shell">
+        <canvas id="gameCanvas" width="960" height="640" aria-label="Grid Tanks arena"></canvas>
+
+        <section id="menuPanel" class="panel panel--menu">
+          <div class="panel__inner">
+            <p class="eyebrow">Local Tank Arena</p>
+            <h1>Grid Tanks</h1>
+
+            <div class="menu-row">
+              <span class="menu-label">Players</span>
+              <div id="playerCountButtons" class="segmented">
+                <button data-player-count="1" class="is-active">1</button>
+                <button data-player-count="2">2</button>
+                <button data-player-count="3">3</button>
+              </div>
+            </div>
+
+            <div class="menu-row">
+              <span class="menu-label">Arena</span>
+              <div id="mapStyleButtons" class="segmented segmented--wide">
+                <button data-map-style="random" class="is-active">Random</button>
+                <button data-map-style="maze">Maze</button>
+                <button data-map-style="open">Open</button>
+                <button data-map-style="fortress">Fortress</button>
+              </div>
+            </div>
+
+            <label class="toggle">
+              <input id="soloBotsToggle" type="checkbox" checked />
+              <span>Bots for solo</span>
+            </label>
+
+            <button id="startButton" class="start-button">Start</button>
+
+            <div class="controls">
+              <p>P1: <strong>Q</strong> shoot, <strong>E S D F</strong> move</p>
+              <p>P2: <strong>M</strong> shoot, <strong>Arrows</strong> move</p>
+              <p>P3: <strong>Mouse</strong> aim/move, <strong>Left Click</strong> shoot</p>
+              <p>Mines: stop and shoot</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="roundOverlay" class="panel panel--overlay is-hidden">
+          <div class="panel__inner panel__inner--compact">
+            <h2 id="roundTitle">Round 1</h2>
+            <p id="roundSubtitle">Press Enter to continue</p>
+          </div>
+        </section>
+
+        <section id="pauseOverlay" class="panel panel--overlay is-hidden">
+          <div class="panel__inner panel__inner--compact">
+            <h2>Paused</h2>
+            <p>Esc to resume</p>
+          </div>
+        </section>
+
+        <div id="hud" class="hud is-hidden">
+          <div id="scoreboard" class="scoreboard"></div>
+          <div id="roundMeta" class="round-meta"></div>
+          <div id="powerupBar" class="powerup-bar"></div>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
+
